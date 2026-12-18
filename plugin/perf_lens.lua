@@ -48,13 +48,15 @@ vim.api.nvim_create_user_command("PerfLens", function(opts)
   elseif cmd == "export" then
     local path = fargs[2]
     perf_lens.export_report(path)
+  elseif cmd == "help" or cmd == "?" then
+    perf_lens.help()
   else
     perf_lens.toggle_dashboard("dashboard")
   end
 end, {
   nargs = "*",
   complete = function(_, line)
-    local subcommands = { "dashboard", "plugins", "advisor", "waterfall", "timeline", "disable", "enable", "memory", "gc", "export" }
+    local subcommands = { "dashboard", "plugins", "advisor", "waterfall", "timeline", "disable", "enable", "memory", "gc", "export", "help" }
     local args = vim.split(vim.trim(line), "%s+")
 
     if #args <= 2 and not line:match("%s+$") then
@@ -84,3 +86,13 @@ end, {
   end,
   desc = "Neovim Performance Lens & Optimization Center",
 })
+
+vim.api.nvim_create_user_command("PerfLensHelp", function()
+  get_perf_lens().help()
+end, {
+  desc = "Open colorful PerfLens interactive cheatsheet",
+})
+
+vim.keymap.set("n", "<leader>P?", function()
+  get_perf_lens().help()
+end, { silent = true, desc = "PerfLens: Interactive Help Cheatsheet" })

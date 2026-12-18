@@ -250,6 +250,9 @@ end
 local function setup_keymaps()
   local opts = { buffer = active_buf, silent = true, noremap = true }
 
+  vim.keymap.set("n", "?", function()
+    require("perf_lens.ui.cheatsheet").open()
+  end, opts)
   vim.keymap.set("n", "q", M.close, opts)
   vim.keymap.set("n", "<Esc>", M.close, opts)
 

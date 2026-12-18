@@ -83,6 +83,15 @@ function M.toggle_dashboard(view)
   require("perf_lens.ui.dashboard").toggle(view)
 end
 
+---Toggle colorful PerfLens interactive cheatsheet
+function M.help()
+  return require("perf_lens.ui.cheatsheet").toggle()
+end
+
+M.open_help = function()
+  return require("perf_lens.ui.cheatsheet").open()
+end
+
 ---Run Lua GC and return freed memory
 function M.run_gc()
   return memory.collect_and_measure()
