@@ -1,6 +1,6 @@
-# 🚀 nvim-perf-lens.nvim
+# 🚀 super-perf.nvim
 
-> **Zero-overhead Neovim performance profiler, jitter detector, and automated optimization advisor.**
+> **Zero-overhead Neovim performance profiler, jitter detector, and automated optimization advisor** (`require("perf_lens")`).
 
 `nvim-perf-lens.nvim` analyzes your Neovim startup time, monitors runtime event latency, tracks LuaJIT memory pressure, and provides automated, actionable recommendations to keep your editor ultra-fast and stutter-free.
 
@@ -26,7 +26,9 @@
 ```lua
 return {
   {
-    "pkshrestha/nvim-perf-lens.nvim",
+    "pradhyu/super-perf.nvim",
+    -- dir = "~/git/super-perf.nvim", -- Local development
+    main = "perf_lens",
     cmd = { "PerfLens" },
     keys = {
       { "<leader>up", "<cmd>PerfLens<cr>", desc = "Performance Dashboard" },
